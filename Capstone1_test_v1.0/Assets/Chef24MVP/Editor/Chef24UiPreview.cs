@@ -98,8 +98,30 @@ namespace Chef24.EditorTools
             var orders = new List<Order>();
             for (int i = 0; i < 3; i++)
             {
-                var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-                go.transform.position = spawner.slots[i].position + Vector3.up;
+                // Same customer model the game spawns (the capsule only when no model is assigned).
+                GameObject go;
+                if (spawner.customerPrefab != null)
+                {
+                    go = (GameObject)Object.Instantiate(spawner.customerPrefab, spawner.slots[i].position,
+                        Quaternion.LookRotation(spawner.faceDirection, Vector3.up));
+                    var anim = go.GetComponentInChildren<Animator>();
+                    if (anim != null && spawner.animatorController != null)
+                    {
+                        anim.runtimeAnimatorController = spawner.animatorController;
+                        anim.applyRootMotion = false;
+                        // The Animator doesn't run outside play mode: pose the model with a frame of its first
+                        // clip (idle) so it isn't caught in a T-pose.
+                        var clips = spawner.animatorController.animationClips;
+                        if (clips.Length > 0) clips[0].SampleAnimation(anim.gameObject, 0.5f);
+                        go.transform.SetPositionAndRotation(spawner.slots[i].position,
+                            Quaternion.LookRotation(spawner.faceDirection, Vector3.up));
+                    }
+                }
+                else
+                {
+                    go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                    go.transform.position = spawner.slots[i].position + Vector3.up;
+                }
                 var c = go.AddComponent<Customer>();
                 c.type = spawner.types[i];
                 if (i == 2) continue; // third customer is still waiting to order (bubble only)

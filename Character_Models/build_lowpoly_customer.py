@@ -1,4 +1,5 @@
-# 로우폴리 손님 캐릭터 1종 (시험용, 머리카락·가방 없음). Blender 5.2에서 실행:
+# ※ 연습용 캐릭터: 모델링 연습으로 만든 것이며, 게임에 쓰는 정식 손님 모델이 아님.
+# 로우폴리 손님 캐릭터 1종. Blender 5.2에서 실행:
 #   blender -b -P build_lowpoly_customer.py
 # 큰 머리 + 작은 몸의 귀여운 비율. 단순 도형으로 만들고, 30도보다 크게 꺾이는 모서리만 또렷하게 남긴다
 # (너무 둥글지도, 너무 각지지도 않게). 결과: lowpoly_customer.blend, fbx/lowpoly_customer.fbx, preview.png
